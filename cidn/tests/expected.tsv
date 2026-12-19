@@ -1,0 +1,49 @@
+variant	state	description	line	payload
+status_not_set	-	-	queue: could not set the status of 0123456789abcdef0123456789abcdef01234567	-
+rejected_conflict	failure	rejected: conflicts with main or an earlier queue entry: rebase onto main and push again	queue: REJECTED queue/example-entry: conflicts with main or an earlier queue entry: rebase onto main and push again	{"context":"queue","description":"rejected: conflicts with main or an earlier queue entry: rebase onto main and push again","state":"failure"}
+rejected_signed	failure	rejected: changes signed paths (secrets/example-a secrets/example-b) and is not a fast-forward of the batch: rebase onto main, sign, and push again (the queue never rewrites or merges a signed change)	queue: REJECTED queue/example-entry: changes signed paths (secrets/example-a secrets/example-b) and is not a fast-forward of the batch: rebase onto main, sign, and push again (the queue never rewrites or merges a signed change)	{"context":"queue","description":"rejected: changes signed paths (secrets/example-a secrets/example-b) and is not a fast-forward of the batch: rebase onto main, sign, and push again (the queue never rewrites or merges a signed change)","state":"failure"}
+rejected_red	failure	rejected: the full ci of the batch with this ref alone is red (ci.yml render.yml)	queue: REJECTED queue/example-entry: the full ci of the batch with this ref alone is red (ci.yml render.yml)	{"context":"queue","description":"rejected: the full ci of the batch with this ref alone is red (ci.yml render.yml)","state":"failure"}
+in_batch	pending	in batch queue-batch/1001-3	-	{"context":"queue","description":"in batch queue-batch/1001-3","state":"pending"}
+landed	success	landed on main	-	{"context":"queue","description":"landed on main","state":"success"}
+gave_up	failure	queue stopped after 2 attempts, red: ci.yml:check-a ci.yml:check-b (run 1001)	-	{"context":"queue","description":"queue stopped after 2 attempts, red: ci.yml:check-a ci.yml:check-b (run 1001)","state":"failure"}
+gave_up_long_ascii	failure	queue stopped after 2 attempts, red: abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij (run 1001)	-	{"context":"queue","description":"queue stopped after 2 attempts, red: abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij (run 1001)","state":"failure"}
+gave_up_multibyte	failure	queue stopped after 2 attempts, red: äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöü (run 1001)	-	{"context":"queue","description":"queue stopped after 2 attempts, red: äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöüß日本語äöü (run 1001)","state":"failure"}
+handover_failed	pending	queue run 1001 ended at its time budget and could not start the next one: the next push to queue/** starts it	-	{"context":"queue","description":"queue run 1001 ended at its time budget and could not start the next one: the next push to queue/** starts it","state":"pending"}
+conflict_regenerated	-	-	queue: queue/example-entry: conflict only on generated files (gen/a.json gen/b.json ); regenerated	-
+regen_failed	-	-	queue: regeneration after the merges failed: the batch stays as merged	-
+generated_fresh	-	-	queue: generated files fresh after the merges (42 s)	-
+regen_touched_signed	-	-	queue: regeneration touched signed paths: skipped, the batch stays as merged	-
+regenerated	-	-	queue: generated files regenerated after merging (gen/a.json gen/b.json ) in 42 s	-
+regen_commit_failed	-	-	queue: regeneration commit failed: the batch stays as merged	-
+cancelled_run	-	-	queue: cancelled run 77 of queue-batch/1001-3 (its verdict is red already)	-
+cancel_run_failed	-	-	queue: could not cancel run 77 of queue-batch/1001-3 (it ends by itself)	-
+cancelled_orphan_moved	-	-	queue: cancelled run 78 of hold/example/topic (moved to 89abcdef0123456789abcdef0123456789abcdef)	-
+cancelled_orphan_deleted	-	-	queue: cancelled run 78 of hold/example/topic (deleted)	-
+cancel_orphan_failed	-	-	queue: could not cancel run 78 of hold/example/topic (it ends by itself)	-
+gating_job_failed	-	-	queue: a gating job on 0123456789abcdef0123456789abcdef01234567 failed: red without waiting for the rest of the run	-
+ci_stalled	-	-	queue: ci of 0123456789abcdef0123456789abcdef01234567 is stalled: a job failed and nothing runs or waits (red)	-
+follow_up_run	-	-	queue: the same refs on the same main failed (red: ci.yml:check-a): one follow-up run, attempt 2	-
+follow_up_dispatch_failed	-	-	queue: could not dispatch the follow-up; the next push starts a run	-
+failed_twice	-	-	queue: failed twice (red: ci.yml:check-a ci.yml:check-b); stopped, the refs stay queued: the next push starts a run	-
+fresh_run_dispatched	-	-	queue: dispatched a fresh queue run for: example-a example-b	-
+fresh_run_dispatch_failed	-	-	queue: could not dispatch a fresh queue run; the next push starts one	-
+own_ci_red	-	-	queue: own ci red on the tip, each alone after the batch: example-a example-b	-
+batch_made	-	-	queue: batch queue-batch/1001-3: example-a example-b -> 0123456789abcdef0123456789abcdef01234567	-
+tree_already_green	-	-	queue: tree aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was checked green at bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb: no ci run	-
+dispatch_failed	-	-	queue: could not dispatch ci.yml on queue-batch/1001-3	-
+shadow_dispatch_failed	-	-	queue: shadow workflow verify.yml could not be dispatched on queue-batch/1001-3 (ignored: it never gates)	-
+batch_landed	-	-	queue: LANDED 0123456789abcdef0123456789abcdef01234567 (example-a example-b)	-
+main_moved	-	-	queue: main moved while the batch ran: again on the new main	-
+lander_refused	-	-	queue: the lander refused (exit 4); the refs stay queued	-
+ci_timed_out	-	-	queue: ci of 0123456789abcdef0123456789abcdef01234567 did not answer in 3600s; the refs stay queued	-
+transient_red	-	-	queue: the red of 0123456789abcdef0123456789abcdef01234567 is a forge connection reset in a job's fetch step, not a verdict: the same batch again, once	-
+main_red	-	-	queue: main itself is red (its ci run on abc1234): example-a example-b stays queued	-
+bisecting	-	-	queue: red: bisecting 3 refs	-
+pruned_stale_batch	-	-	queue: pruned the stale batch ref queue-batch/1001-2 (commit 2026-12-17T21:33:20+01:00)	-
+prune_failed	-	-	queue: could not prune the stale batch ref queue-batch/1001-2 (ignored)	-
+another_run_working	-	-	queue: another queue run is working; this one ends (it takes the refs that arrive meanwhile)	-
+stale_lock_removed	-	-	queue: removing the stale lock of run 1000	-
+queue_empty	-	-	queue: the queue is empty	-
+round_cap	-	-	queue: 50 rounds in one run: handing the waiting refs to a fresh run	-
+hold_budget	-	-	queue: this run has held the queue for 10000 s (budget 9000 s): handing 3 waiting ref(s) to a fresh run	-
+status_with_url	success	landed on main	-	{"context":"queue","description":"landed on main","state":"success","target_url":"https://forge.example/example/runs/1"}
