@@ -36,6 +36,9 @@ batch_landed	-	-	queue: LANDED 0123456789abcdef0123456789abcdef01234567 (example
 main_moved	-	-	queue: main moved while the batch ran: again on the new main	-
 lander_refused	-	-	queue: the lander refused (exit 4); the refs stay queued	-
 ci_timed_out	-	-	queue: ci of 0123456789abcdef0123456789abcdef01234567 did not answer in 3600s; the refs stay queued	-
+runner_fault_rerun	-	-	queue: runner fault, not a verdict: re-running fleet.yml 10545150	-
+runner_fault_rerun_refused	-	-	queue: could not re-run fleet.yml 10545150 (the forge refused); the refs stay queued	-
+runner_fault_exhausted	-	-	queue: did not run 2 times: runner fault (fleet:fleet history:history); the refs stay queued	-
 transient_red	-	-	queue: the red of 0123456789abcdef0123456789abcdef01234567 is a forge connection reset in a job's fetch step, not a verdict: the same batch again, once	-
 main_red	-	-	queue: main itself is red (its ci run on abc1234): example-a example-b stays queued	-
 bisecting	-	-	queue: red: bisecting 3 refs	-

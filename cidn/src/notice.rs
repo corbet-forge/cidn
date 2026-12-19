@@ -196,6 +196,23 @@ pub enum Notice {
         batch_ref: String,
     },
     AnotherRunWorking,
+    // ---- runner faults: a job that did not run is no verdict ----
+    /// A job of a run did not run (the runner's fault): the queue re-runs the workflow's run `run_id`.
+    RunnerFaultRerun {
+        workflow: String,
+        run_id: u64,
+    },
+    /// The forge refused that re-run; the refs stay queued.
+    RunnerFaultRerunRefused {
+        workflow: String,
+        run_id: u64,
+    },
+    /// The jobs `names` (each `job:name`, joined by a space) still did not run after `times` runs in all (the first run
+    /// and its re-runs); the refs stay queued, never bisected, never rejected.
+    RunnerFaultExhausted {
+        times: u32,
+        names: Vec<String>,
+    },
     // ---- the lock (the queue lock) ----
     StaleLockRemoved {
         run: u64,
@@ -360,6 +377,16 @@ impl Notice {
             Notice::AnotherRunWorking => {
                 "another queue run is working; this one ends (it takes the refs that arrive meanwhile)".to_owned()
             }
+            Notice::RunnerFaultRerun { workflow, run_id } => {
+                format!("runner fault, not a verdict: re-running {workflow} {run_id}")
+            }
+            Notice::RunnerFaultRerunRefused { workflow, run_id } => {
+                format!("could not re-run {workflow} {run_id} (the forge refused); the refs stay queued")
+            }
+            Notice::RunnerFaultExhausted { times, names } => format!(
+                "did not run {times} times: runner fault ({}); the refs stay queued",
+                words(names)
+            ),
             Notice::StaleLockRemoved { run } => format!("removing the stale lock of run {run}"),
             Notice::QueueEmpty => "the queue is empty".to_owned(),
             Notice::RoundCap => "50 rounds in one run: handing the waiting refs to a fresh run".to_owned(),

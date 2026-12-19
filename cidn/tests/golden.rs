@@ -231,6 +231,27 @@ fn samples() -> Vec<(&'static str, Notice)> {
         ("another_run_working", Notice::AnotherRunWorking),
         ("stale_lock_removed", Notice::StaleLockRemoved { run: 1000 }),
         ("queue_empty", Notice::QueueEmpty),
+        (
+            "runner_fault_rerun",
+            Notice::RunnerFaultRerun {
+                workflow: s("fleet.yml"),
+                run_id: 10545150,
+            },
+        ),
+        (
+            "runner_fault_rerun_refused",
+            Notice::RunnerFaultRerunRefused {
+                workflow: s("fleet.yml"),
+                run_id: 10545150,
+            },
+        ),
+        (
+            "runner_fault_exhausted",
+            Notice::RunnerFaultExhausted {
+                times: 2,
+                names: list(&["fleet:fleet", "history:history"]),
+            },
+        ),
         ("round_cap", Notice::RoundCap),
         (
             "hold_budget",
