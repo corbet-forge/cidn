@@ -1,5 +1,9 @@
 # cidn
 
+<!-- ccid:security:begin (rendered by ccid render; do not edit by hand) -->
+**Security and dependencies:** watched by Renovate (with OSV vulnerability alerts); an update is merged only when its tests pass. See the [security policy](SECURITY.md).
+<!-- ccid:security:end -->
+
 The notice letter of the forge family `cid`: what a push queue says about a change, as typed values.
 
 A push queue tells the people and agents who push to it what happened to their change through one channel: a commit
