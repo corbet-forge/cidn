@@ -26,11 +26,12 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?rev=5ee0d4f088acadd998470a8d8e0e7563e4463403#5ee0d4f088acadd998470a8d8e0e7563e4463403"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#b0a9909ccdfb3e01bb9ac2e09fc82f22695657e1"
 dependencies = [
  "getrandom",
  "serde",
  "serde_json",
+ "sha1",
  "sha2",
 ]
 
@@ -199,6 +200,17 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]

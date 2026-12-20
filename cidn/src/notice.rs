@@ -76,6 +76,30 @@ pub enum Notice {
         run: u64,
     },
 
+    /// Status `success`: the entry adds nothing to main, so nothing lands for it.
+    NothingToLand,
+    /// Status `failure`: the forge refused the rename to `queue-rejected/`, so the entry stays queued.
+    /// `reason` is the rejection reason text, as the shell's `reject` is given it.
+    RejectRefused {
+        reason: String,
+    },
+
+    // ---- log lines only ----
+    /// A queue ref vanished between the listing and its use; the entry is skipped.
+    QueueRefGone {
+        entry: String,
+    },
+    /// The entry adds nothing to main: said, then dropped (see [`Notice::NothingToLand`] for its status).
+    NothingToLandLog {
+        entry: String,
+    },
+    /// The forge refused the rename to `queue-rejected/`, so the entry stays queued, said.
+    /// `reason` is the rejection reason text, as the shell's `reject` is given it.
+    RejectRefusedLog {
+        entry: String,
+        reason: String,
+    },
+
     // ---- log lines only ----
     /// A status could not be set (said by the sink when the forge refuses one, see [`crate::announce`]).
     StatusNotSet {
@@ -266,6 +290,13 @@ impl Notice {
                     "queue run {run} ended at its time budget and could not start the next one: the next push to queue/** starts it"
                 ),
             ),
+            Notice::NothingToLand => (StatusState::Success, "nothing to land: main already holds it".to_owned()),
+            Notice::RejectRefused { reason } => (
+                StatusState::Failure,
+                format!(
+                    "not rejected, the forge refused the rename to queue-rejected, the ref stays queued: {reason}"
+                ),
+            ),
             _ => return None,
         };
         Some(Status {
@@ -279,9 +310,21 @@ impl Notice {
     pub fn line(&self) -> Option<String> {
         let text = match self {
             Notice::Rejected { entry, reason } => format!("REJECTED queue/{entry}: {}", reason.text()),
-            Notice::InBatch { .. } | Notice::Landed | Notice::GaveUp { .. } | Notice::HandoverFailed { .. } => {
-                return None
+            Notice::InBatch { .. }
+            | Notice::Landed
+            | Notice::GaveUp { .. }
+            | Notice::HandoverFailed { .. }
+            | Notice::NothingToLand
+            | Notice::RejectRefused { .. } => return None,
+            Notice::QueueRefGone { entry } => {
+                format!("queue/{entry}: gone meanwhile (deleted by its lane), skipped")
             }
+            Notice::NothingToLandLog { entry } => {
+                format!("queue/{entry}: nothing to land, main already holds it")
+            }
+            Notice::RejectRefusedLog { entry, reason } => format!(
+                "could not reject queue/{entry}: the forge refused the rename to queue-rejected, so it stays queued ({reason})"
+            ),
             Notice::StatusNotSet { sha } => format!("could not set the status of {sha}"),
             Notice::ConflictRegenerated { entry, paths } => format!(
                 "queue/{entry}: conflict only on generated files ({}); regenerated",

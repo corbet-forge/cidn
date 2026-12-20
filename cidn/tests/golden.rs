@@ -78,6 +78,32 @@ fn samples() -> Vec<(&'static str, Notice)> {
         ),
         ("handover_failed", Notice::HandoverFailed { run: 1001 }),
         (
+            "queue_ref_gone",
+            Notice::QueueRefGone {
+                entry: s("example-entry"),
+            },
+        ),
+        ("nothing_to_land_status", Notice::NothingToLand),
+        (
+            "nothing_to_land_log",
+            Notice::NothingToLandLog {
+                entry: s("example-entry"),
+            },
+        ),
+        (
+            "reject_refused_status",
+            Notice::RejectRefused {
+                reason: s("conflicts with main"),
+            },
+        ),
+        (
+            "reject_refused_log",
+            Notice::RejectRefusedLog {
+                entry: s("example-entry"),
+                reason: s("conflicts with main"),
+            },
+        ),
+        (
             "conflict_regenerated",
             Notice::ConflictRegenerated {
                 entry: s("example-entry"),
