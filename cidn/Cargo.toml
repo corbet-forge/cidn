@@ -1,6 +1,7 @@
 [package]
 name = "cidn"
 version = "0.1.0"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 edition = "2021"
 publish = false
 description = "The notices of the push queue as one typed vocabulary: the commit statuses and the log lines it says"

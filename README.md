@@ -50,3 +50,7 @@ own tests switch it on.
 * The red jobs of a "queue stopped" status are cut to 150 characters, counted as characters and not bytes.
 
 CI is declared once, in `.ci/ccid.toml`.
+
+## Licence
+
+LGPL-3.0-only WITH LGPL-3.0-linking-exception (see `LICENSE` and `LICENSES/`).
