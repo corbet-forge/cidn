@@ -16,13 +16,13 @@ testing = []
 
 [dependencies]
 # No blocking transport: a program that sends through a real forge brings its own `Http` (or switches the default features of cidf on).
-cidf = { git = "https://git.corbet.ch/corbet-forge/cidf", rev = "356b25d0e8561879507e85daaeca1cdd7ef0d7f4", default-features = false }
+cidf = { git = "https://git.corbet.ch/corbet-forge/cidf", rev = "5ee0d4f088acadd998470a8d8e0e7563e4463403", default-features = false }
 
 [dev-dependencies]
 # this crate's own tests use `MemorySink`; the feature is switched on for them only
 cidn = { path = ".", features = ["testing"] }
 # `testing` switches on `cidf::testing::FakeForgejo`, which the sink tests use.
-cidf = { git = "https://git.corbet.ch/corbet-forge/cidf", rev = "356b25d0e8561879507e85daaeca1cdd7ef0d7f4", default-features = false, features = ["testing"] }
+cidf = { git = "https://git.corbet.ch/corbet-forge/cidf", rev = "5ee0d4f088acadd998470a8d8e0e7563e4463403", default-features = false, features = ["testing"] }
 serde_json = "1"
 
 [lints.rust]
