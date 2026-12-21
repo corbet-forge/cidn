@@ -1,0 +1,9 @@
+schema = 1
+
+[[program]]
+name = "cidn"
+kind = "library"
+version = "cidn/Cargo.toml"
+build = ["ccid", "check", "--repo", ".", "--check", "pack"]
+channels = []
+packages = [{ registry = "forge", file = "cidn-{version}-src.tar.gz" }]

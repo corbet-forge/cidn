@@ -50,6 +50,7 @@ own tests switch it on.
 * The red jobs of a "queue stopped" status are cut to 150 characters, counted as characters and not bytes.
 
 CI is declared once, in `.ci/ccid.toml`.
+Releases are declared in `.ci/release.toml` and cut on demand through `cidr` as a forge-only release (`v<version>`, source archive `cidn-<version>-src.tar.gz`, no external registry).
 
 ## Licence
 
