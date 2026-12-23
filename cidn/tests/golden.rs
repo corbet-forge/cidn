@@ -184,6 +184,19 @@ fn samples() -> Vec<(&'static str, Notice)> {
             },
         ),
         (
+            "main_red_no_follow_up",
+            Notice::MainRedNoFollowUp {
+                red: s("ci.yml:check-a"),
+            },
+        ),
+        (
+            "gave_up_main_red",
+            Notice::GaveUpMainRed {
+                red: s("ci.yml:check-a ci.yml:check-b"),
+                run: 1001,
+            },
+        ),
+        (
             "fresh_run_dispatched",
             Notice::FreshRunDispatched {
                 entries: ab.clone(),

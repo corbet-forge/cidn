@@ -167,6 +167,16 @@ pub enum Notice {
     FailedTwice {
         red: String,
     },
+    /// The same refs on the same main failed with main red too: the same sources are not run again.
+    MainRedNoFollowUp {
+        red: String,
+    },
+    /// Status `failure`: the queue stopped with the entry waiting and main red too. `red` is cut as in
+    /// [`Notice::GaveUp`].
+    GaveUpMainRed {
+        red: String,
+        run: u64,
+    },
     /// A fresh queue run was dispatched for these entries (joined by a space).
     FreshRunDispatched {
         entries: Vec<String>,
@@ -294,6 +304,13 @@ impl Notice {
                     cut_chars(red, GAVE_UP_RED_CHARS)
                 ),
             ),
+            Notice::GaveUpMainRed { red, run } => (
+                StatusState::Failure,
+                format!(
+                    "queue stopped, main is red too and is not run again, red: {} (run {run})",
+                    cut_chars(red, GAVE_UP_RED_CHARS)
+                ),
+            ),
             Notice::HandoverFailed { run } => (
                 StatusState::Pending,
                 format!(
@@ -323,6 +340,7 @@ impl Notice {
             Notice::InBatch { .. }
             | Notice::Landed
             | Notice::GaveUp { .. }
+            | Notice::GaveUpMainRed { .. }
             | Notice::HandoverFailed { .. }
             | Notice::NothingToLand
             | Notice::RejectRefused { .. } => return None,
@@ -387,6 +405,9 @@ impl Notice {
             Notice::FailedTwice { red } => {
                 format!("failed twice (red: {red}); stopped, the refs stay queued: the next push starts a run")
             }
+            Notice::MainRedNoFollowUp { red } => format!(
+                "main is red too (red: {red}): no follow-up run; stopped, the refs stay queued: the next push starts a run"
+            ),
             Notice::FreshRunDispatched { entries } => {
                 format!("dispatched a fresh queue run for: {}", words(entries))
             }

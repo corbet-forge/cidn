@@ -31,6 +31,8 @@ ci_stalled	-	-	queue: ci of 0123456789abcdef0123456789abcdef01234567 is stalled:
 follow_up_run	-	-	queue: the same refs on the same main failed (red: ci.yml:check-a): one follow-up run, attempt 2	-
 follow_up_dispatch_failed	-	-	queue: could not dispatch the follow-up; the next push starts a run	-
 failed_twice	-	-	queue: failed twice (red: ci.yml:check-a ci.yml:check-b); stopped, the refs stay queued: the next push starts a run	-
+main_red_no_follow_up	-	-	queue: main is red too (red: ci.yml:check-a): no follow-up run; stopped, the refs stay queued: the next push starts a run	-
+gave_up_main_red	failure	queue stopped, main is red too and is not run again, red: ci.yml:check-a ci.yml:check-b (run 1001)	-	{"context":"queue","description":"queue stopped, main is red too and is not run again, red: ci.yml:check-a ci.yml:check-b (run 1001)","state":"failure"}
 fresh_run_dispatched	-	-	queue: dispatched a fresh queue run for: example-a example-b	-
 fresh_run_dispatch_failed	-	-	queue: could not dispatch a fresh queue run; the next push starts one	-
 own_ci_red	-	-	queue: own ci red on the tip, each alone after the batch: example-a example-b	-
