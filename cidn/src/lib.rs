@@ -13,7 +13,9 @@ mod notice;
 mod sink;
 
 pub use cidf::StatusState;
-pub use notice::{Notice, Reason, Status, CONTEXT, GAVE_UP_RED_CHARS, LINE_PREFIX};
+pub use notice::{
+    Notice, Reason, Status, CONTEXT, GAVE_UP_RED_CHARS, GENERATOR_ERROR_CHARS, LINE_PREFIX,
+};
 #[cfg(feature = "testing")]
 pub use sink::MemorySink;
 pub use sink::{announce, Error, ForgeStatusSink, Sink};

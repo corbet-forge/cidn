@@ -6,6 +6,8 @@ pub const CONTEXT: &str = "queue";
 pub const LINE_PREFIX: &str = "queue: ";
 /// The most characters of the red jobs a "gave up" status carries.
 pub const GAVE_UP_RED_CHARS: usize = 150;
+/// The most characters of the generator's error a "the generator failed" rejection carries.
+pub const GENERATOR_ERROR_CHARS: usize = 300;
 
 /// A commit status to set on the tip of a queue entry (the context is [`CONTEXT`]).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -27,6 +29,10 @@ pub enum Reason {
     /// The full CI of the batch made of this entry alone is red. `workflows` is the configured list, as it was given
     /// (space separated).
     Red { workflows: String },
+    /// The generator of the committed generated files failed and the entry, one that changes the names, was alone in its
+    /// batch. `error` is one line of the generator's output; the text carries its first [`GENERATOR_ERROR_CHARS`]
+    /// characters (counted as in [`Notice::GaveUp`]).
+    Generator { error: String },
 }
 
 impl Reason {
@@ -41,6 +47,10 @@ impl Reason {
             Reason::Red { workflows } => {
                 format!("the full ci of the batch with this ref alone is red ({workflows})")
             }
+            Reason::Generator { error } => format!(
+                "the generator failed on this names entry: {}",
+                cut_chars(error, GENERATOR_ERROR_CHARS)
+            ),
         }
     }
 }

@@ -47,7 +47,8 @@ own tests switch it on.
 
 * A list of paths in a "conflict only on generated files" line ends in a space before the closing bracket
   (`(a.json b.json ); regenerated`): the shell turns newlines into spaces and leaves the last one.
-* The red jobs of a "queue stopped" status are cut to 150 characters, counted as characters and not bytes.
+* The red jobs of a "queue stopped" status are cut to 150 characters, counted as characters and not bytes. The
+  generator's error in a rejection is cut to 300 characters, counted the same way.
 
 CI is declared once, in `.ci/ccid.toml`.
 Releases are declared in `.ci/release.toml` and cut on demand through `cidr` as a forge-only release (`v<version>`, source archive `cidn-<version>-src.tar.gz`, no external registry).

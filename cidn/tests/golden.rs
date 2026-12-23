@@ -49,6 +49,15 @@ fn samples() -> Vec<(&'static str, Notice)> {
             },
         ),
         (
+            "rejected_generator",
+            Notice::Rejected {
+                entry: s("example-entry"),
+                reason: Reason::Generator {
+                    error: s("error: example of the generator"),
+                },
+            },
+        ),
+        (
             "in_batch",
             Notice::InBatch {
                 batch_ref: s(batch),
@@ -462,4 +471,35 @@ fn the_long_red_is_cut_to_150_characters_not_bytes() {
         .description,
         "queue stopped after 2 attempts, red:  (run 1)"
     );
+}
+
+#[test]
+fn the_long_generator_error_is_cut_to_300_characters_not_bytes() {
+    let rejected = |error: String| Notice::Rejected {
+        entry: s("example-entry"),
+        reason: Reason::Generator { error },
+    };
+    // 420 characters of 2 and 3 bytes each; the first 300 are 42 whole patterns and 6 characters of the next
+    let long = rejected(unit(60, "äöüß日本語"));
+    let cut = unit(42, "äöüß日本語") + "äöüß日本";
+    assert_eq!(cut.chars().count(), 300);
+    let why = format!("the generator failed on this names entry: {cut}");
+    assert_eq!(
+        long.status().unwrap().description,
+        format!("rejected: {why}")
+    );
+    assert_eq!(
+        long.line().unwrap(),
+        format!("queue: REJECTED queue/example-entry: {why}")
+    );
+    // an error of exactly 300 characters and of one less are not cut, one of 301 is
+    for (n, kept) in [(299usize, 299usize), (300, 300), (301, 300)] {
+        assert_eq!(
+            rejected("é".repeat(n)).status().unwrap().description,
+            format!(
+                "rejected: the generator failed on this names entry: {}",
+                "é".repeat(kept)
+            )
+        );
+    }
 }
