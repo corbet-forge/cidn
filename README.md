@@ -12,6 +12,10 @@ log of the run, lines that start with `queue: `. Other tools read these words (a
 person reads the description to learn why), so a changed word is a changed interface. This letter gives the words one
 home.
 
+The notices that tell the owner the factory needs a person are not this letter's, and it sends nothing of its own for
+them. The dispatcher writes gauges about that (`cida status --textfile`); alert rules over them belong to
+[cidm](https://git.corbet.ch/corbet-forge/cidm), which declares none yet.
+
 | Package | Kind | What |
 |---|---|---|
 | [`cidn`](cidn/) | library | `Notice` (one variant per notice, with the values that go into it), `Notice::status()` and `Notice::line()`, the `Sink` trait, `announce`, `ForgeStatusSink` (through [cidf](https://git.corbet.ch/corbet-forge/cidf)) and `MemorySink` (for tests) |
