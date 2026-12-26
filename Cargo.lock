@@ -26,7 +26,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#dbe17ce5177304ecc0cdfb8d9810ddda57fd86b6"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#3745bd3156b052caa04969d50ff3e08255835655"
 dependencies = [
  "getrandom",
  "serde",
@@ -138,9 +138,9 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.109"
+version = "1.0.112"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+checksum = "98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
 dependencies = [
  "unicode-ident",
 ]
