@@ -26,7 +26,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "cidf"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#5d050dbfd295cdf3a66d4ae167564fc00b335f09"
+source = "git+https://git.corbet.ch/corbet-forge/cidf?branch=main#4f20d62cbe70c736e44ee6155e26464afb9f801f"
 dependencies = [
  "getrandom",
  "serde",
